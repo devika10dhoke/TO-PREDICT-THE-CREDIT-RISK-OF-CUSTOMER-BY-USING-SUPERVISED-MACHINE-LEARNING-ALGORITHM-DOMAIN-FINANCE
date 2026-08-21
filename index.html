@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Risk Assessment System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <header class="border-b border-slate-700 pb-4 mb-8">
+      <h1 class="text-3xl font-bold text-sky-400">Secure Credit Risk Assessment Portal</h1>
+      <p class="text-slate-400 text-sm mt-1">Supervised Learning Credit Scoring & Financial Analytics Engine</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700">
+        <h2 class="text-xl font-semibold mb-4 text-slate-200">Applicant Financial Information</h2>
+        
+        <form id="riskForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Age</label>
+              <input type="number" id="age" value="38" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm focus:border-sky-500 outline-none" required>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Credit Score</label>
+              <input type="number" id="credit_score" value="720" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm focus:border-sky-500 outline-none" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Annual Income ($)</label>
+              <input type="number" id="income" value="85000" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm focus:border-sky-500 outline-none" required>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Monthly Debt ($)</label>
+              <input type="number" id="monthly_debt" value="1500" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm focus:border-sky-500 outline-none" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Outstanding Balance ($)</label>
+              <input type="number" id="outstanding_balance" value="3200" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm focus:border-sky-500 outline-none" required>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Total Credit Limit ($)</label>
+              <input type="number" id="total_credit_limit" value="20000" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm focus:border-sky-500 outline-none" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Employment</label>
+              <select id="employment_status" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm">
+                <option value="Employed">Employed</option>
+                <option value="Self-Employed">Self-Employed</option>
+                <option value="Unemployed">Unemployed</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Housing</label>
+              <select id="housing_type" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm">
+                <option value="Own">Own</option>
+                <option value="Mortgaged">Mortgaged</option>
+                <option value="Rent">Rent</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Purpose</label>
+              <select id="loan_purpose" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm">
+                <option value="Debt Consolidation">Consolidation</option>
+                <option value="Home Improvement">Home Imp.</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-medium py-2 rounded transition mt-4">
+            Evaluate Credit Risk
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-slate-800 p-6 rounded-xl shadow-lg border border-slate-700 flex flex-col justify-between">
+        <div>
+          <h2 class="text-xl font-semibold mb-4 text-slate-200">Assessment Results</h2>
+          <div id="resultsPlaceholder" class="text-slate-500 text-center py-20">
+            Submit applicant data to run the machine learning credit scoring model.
+          </div>
+
+          <div id="resultsContent" class="hidden space-y-4">
+            <div class="p-4 rounded-lg bg-slate-900 border border-slate-700">
+              <span class="text-xs text-slate-400 uppercase tracking-wide">Decision Outcome</span>
+              <div id="statusResult" class="text-2xl font-bold mt-1">--</div>
+              <div id="tierResult" class="text-xs text-slate-400 mt-1">--</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-slate-900 p-3 rounded border border-slate-700">
+                <span class="text-xs text-slate-400">Default Probability</span>
+                <p id="defaultProb" class="text-xl font-semibold text-rose-400">--</p>
+              </div>
+              <div class="bg-slate-900 p-3 rounded border border-slate-700">
+                <span class="text-xs text-slate-400">Approval Probability</span>
+                <p id="approvalProb" class="text-xl font-semibold text-emerald-400">--</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-900 p-4 rounded border border-slate-700">
+              <span class="text-xs text-slate-400 font-semibold block mb-2">Primary Risk Drivers</span>
+              <ul id="keyDriversList" class="list-disc list-inside text-xs text-slate-300 space-y-1"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-500 border-t border-slate-700 pt-3 mt-4">
+          Regulatory Compliance: Powered by XGBoost and Automated Feature Engineering.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('riskForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        age: parseInt(document.getElementById('age').value),
+        income: parseFloat(document.getElementById('income').value),
+        monthly_debt: parseFloat(document.getElementById('monthly_debt').value),
+        credit_score: parseInt(document.getElementById('credit_score').value),
+        outstanding_balance: parseFloat(document.getElementById('outstanding_balance').value),
+        total_credit_limit: parseFloat(document.getElementById('total_credit_limit').value),
+        employment_status: document.getElementById('employment_status').value,
+        housing_type: document.getElementById('housing_type').value,
+        loan_purpose: document.getElementById('loan_purpose').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:8000/api/v1/predict-risk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        document.getElementById('resultsPlaceholder').classList.add('hidden');
+        document.getElementById('resultsContent').classList.remove('hidden');
+
+        const statusEl = document.getElementById('statusResult');
+        statusEl.innerText = data.status;
+        if (data.status.includes('APPROVED')) statusEl.className = 'text-2xl font-bold text-emerald-400 mt-1';
+        else if (data.status.includes('REJECTED')) statusEl.className = 'text-2xl font-bold text-rose-500 mt-1';
+        else statusEl.className = 'text-2xl font-bold text-amber-400 mt-1';
+
+        document.getElementById('tierResult').innerText = data.risk_tier;
+        document.getElementById('defaultProb').innerText = (data.default_probability * 100).toFixed(2) + '%';
+        document.getElementById('approvalProb').innerText = (data.approval_probability * 100).toFixed(2) + '%';
+
+        const driversList = document.getElementById('keyDriversList');
+        driversList.innerHTML = '';
+        data.primary_decision_drivers.forEach(driver => {
+          const li = document.createElement('li');
+          li.innerText = driver;
+          driversList.appendChild(li);
+        });
+
+      } catch (err) {
+        alert('Failed to connect to backend server. Make sure FastAPI is running on http://localhost:8000');
+      }
+    });
+  </script>
+</body>
+</html>
